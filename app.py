@@ -35,14 +35,13 @@ model = Sequential([
     Dense(1, activation='sigmoid')
 ])
 WEIGHTS_PATH = "weights.weights.h5"
-
 FILE_ID = "1j8O6f0NRtG9b39040MN4XsRplSwBI5cD"
 
 if not os.path.exists(WEIGHTS_PATH):
-    url = f"https://drive.google.com/uc?id={1j8O6f0NRtG9b39040MN4XsRplSwBI5cD}"
+    st.info("Downloading model weights...")
+    url = f"https://drive.google.com/uc?id={FILE_ID}"
     gdown.download(url, WEIGHTS_PATH, quiet=False)
 
-# Load weights
 model.load_weights(WEIGHTS_PATH)
 st.set_page_config(page_title="Cat vs Dog Classifier", page_icon="🐶")
 
